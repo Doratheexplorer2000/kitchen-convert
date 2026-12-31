@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#214d39">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kitchen Convert">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<title>Kitchen Convert｜廚房烹飪換算器</title>
+<style>
+:root{color-scheme:light;--ink:#203b30;--green:#24583f;--paper:#f5f3eb;--muted:#57695f;--line:#d9ded4;--soft:#e8f0e8;--warn:#82511c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,input,select,textarea{min-height:46px;border:1px solid #b8c7ba;border-radius:11px;background:white;color:var(--ink)}input,select,textarea{width:100%;padding:10px 12px;min-width:0}textarea{resize:vertical;min-height:88px}button{padding:10px 15px;font-weight:650;cursor:pointer;touch-action:manipulation}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #caa14c;outline-offset:3px}button.primary,button.active{background:var(--green);color:white;border-color:var(--green)}button.subtle{background:transparent}button.danger{color:#9b302d}button:disabled{opacity:.48;cursor:default}a{color:var(--green)}[hidden]{display:none!important}header{background:#214d39;color:#fff;padding:26px 20px 22px;padding-top:calc(24px + env(safe-area-inset-top))}.wrap{max-width:720px;margin:auto}header .brand{display:flex;align-items:center;gap:15px}.brand img{width:52px;height:52px;border:1px solid #ffffff45;border-radius:14px}h1{font-size:28px;line-height:1.12;margin:0;font-weight:760;letter-spacing:-.6px}header p{margin:6px 0 0;color:#d2e5d8;font-size:15px}main{max-width:720px;margin:auto;padding:14px 16px calc(30px + env(safe-area-inset-bottom))}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:3px 0 14px}.nav button{padding:10px 3px;font-size:15px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;margin-bottom:14px;box-shadow:0 2px 8px #283e2910}h2{font-size:21px;line-height:1.3;margin:0 0 12px}h3{font-size:17px;margin:18px 0 6px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;margin-top:12px;min-width:0}.full{grid-column:1/-1}label{font-weight:650}nav.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}nav.modes button{font-size:14px;line-height:1.4;padding:11px 4px}.action{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.action button{flex:1 1 auto}.wide{width:100%;margin-top:16px}.equipment{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}.equipment button{min-height:38px;padding:6px 9px;font-size:13px;flex-shrink:0}.result{background:var(--soft);border-radius:15px;padding:17px;margin-top:17px;border:1px solid #d7e4d5}.values{display:flex;flex-wrap:wrap;gap:8px 24px;margin:8px 0}.metric{flex:1;min-width:125px}.number{font-size:clamp(27px,7vw,38px);font-weight:780;letter-spacing:-1px;line-height:1.2;color:var(--green);font-variant-numeric:tabular-nums}.result ul{padding-left:21px;margin:11px 0 0}.result li{margin:5px 0;font-size:15px}.notice{border-left:4px solid #c19a52;background:#fff4df;padding:10px 13px;border-radius:8px;font-size:14px;color:#67471d;margin:12px 0}.status{min-height:22px;font-size:14px;color:var(--green)}.error{color:#a22d28}.list-item{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.list-item:first-child{border-top:0}.list-item h3{margin:0;font-size:18px}.list-item p{margin:3px 0}.list-item .action{margin:10px 0 0}.list-item button{min-height:40px;font-size:14px;padding:6px 10px}.empty{padding:25px 0;text-align:center;color:var(--muted)}footer{font-size:13px;color:var(--muted);padding:0 4px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.check{display:flex;align-items:center;gap:9px;font-weight:500}.check input{width:20px;min-height:20px;accent-color:var(--green)}.onboard{border:2px solid #70947b}.tag{display:inline-block;color:#28563f;background:#e8f0e8;padding:2px 8px;border-radius:6px;font-size:12px}.help{font-size:13px;color:var(--muted)}.preflight{font-size:14px}.screenreader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:360px){.card{padding:14px}main{padding-inline:10px}.fields{gap:8px}h1{font-size:25px}.nav button{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><img src="./icon-192.png" alt="" onerror="this.hidden=true"><div><h1>Kitchen Convert</h1><p>廚房烹飪換算器</p></div></div></header>
+<main>
+<nav class="nav" aria-label="主要功能"><button data-page="convert" class="active" aria-current="page">換算</button><button data-page="library">我的食品庫 <span id="count"></span></button><button data-page="settings">電器設定</button></nav>
+<div id="globalStatus" class="status" role="status" hidden></div>
+<section id="settings" class="card" hidden>
+<h2 id="settingsTitle">我的電器設定</h2>
+<p id="onboardMessage" class="notice" hidden>首次使用：請核對你屋企電器嘅規格，然後儲存。以下係初始例子，唔一定適合你部機。</p>
+<form id="settingsForm">
+<h3>氣炸鍋</h3>
+<div class="fields">
+<div class="field"><label for="aw">功率（W）</label><input id="aw" type="number" min="500" max="4000" step="1" required inputmode="numeric"></div>
+<div class="field"><label for="lit">單籃／使用中籃容量（L）</label><input id="lit" type="number" min="0.5" max="40" step="0.1" required inputmode="decimal"></div>
+<div class="field"><label for="maxT">最高溫度（°C）</label><input id="maxT" type="number" min="100" max="250" step="1" required></div>
+<div class="field"><label for="preMode">預熱方式</label><select id="preMode"><option value="fixed">固定預熱</option><option value="manual">可手動調校</option><option value="none">不使用預熱</option></select></div>
+<div class="field"><label for="preT">預熱溫度（°C）</label><input id="preT" type="number" min="80" max="250" step="1" required></div>
+<div class="field"><label for="preM">預熱時間（分鐘）</label><input id="preM" type="number" min="1" max="15" step="1" required></div>
+</div>
+<p class="help">以單層、正常氣流為前提。雙籃機總功率未必等於單籃功率，請查說明書。</p>
+<h3>微波爐</h3><div class="field"><label for="mw">最高輸出功率（W）</label><input id="mw" type="number" min="100" max="2500" step="1" required></div>
+<p class="help">用烹煮輸出功率，而唔係電器耗電功率。</p>
+<div class="action"><button class="primary" type="submit">儲存個人預設</button><button id="resetSettings" type="button">填入初始例子</button></div>
+</form>
+<hr><h2>資料及安裝</h2>
+<p class="muted">電器設定及食品紀錄只留喺目前瀏覽器，唔會自動同步。請定期備份。</p>
+<div class="action"><button id="export" type="button">匯出備份（JSON）</button><button id="import" type="button">還原備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+<p class="help">還原會取代目前設定及食品庫；程式會先驗證，再要求確認。</p>
+<p><strong>加入手機主畫面</strong></p><p class="muted">iPhone：Safari 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式／加入主畫面。首次成功載入及完成快取後可離線使用。</p>
+</section>
+<section id="convert" class="card">
+<h2>烹飪換算</h2>
+<div class="equipment"><span id="currentEquipment"></span><button type="button" data-go="settings">更改</button></div>
+<nav class="modes" aria-label="換算模式"><button data-mode="oven" class="active" aria-pressed="true">焗爐<br>→ 氣炸鍋</button><button data-mode="air" aria-pressed="false">氣炸鍋<br>→ 氣炸鍋</button><button data-mode="micro" aria-pressed="false">微波爐<br>功率換算</button></nav>
+<form id="convertForm">
+<h3>包裝原始指示</h3>
+<div class="fields">
+<div class="field full mode-oven"><label for="kind">焗爐類型</label><select id="kind"><option value="normal">傳統焗爐</option><option value="fan">風扇焗爐</option></select></div>
+<div class="field mode-air"><label for="refAir">參考功率（W）</label><input id="refAir" type="number" min="500" max="4000" step="1" placeholder="例如 1400" value="1400" required></div>
+<div class="field mode-air"><label for="refLit">參考容量（L）</label><input id="refLit" type="number" min="0.5" max="40" step="0.1" placeholder="未知可留空"></div>
+<div class="field full mode-micro"><label for="refMicro">參考微波爐功率（W）</label><select id="refMicro"><option>800</option><option>850</option><option selected>900</option><option>1000</option><option value="custom">自訂</option></select></div>
+<div class="field full" id="customWrap" hidden><label for="customMicro">自訂參考功率（W）</label><input id="customMicro" type="number" min="100" max="2500" step="1" value="1100" required disabled></div>
+<div class="field mode-heat"><label for="temp">溫度（°C）</label><input id="temp" type="number" min="80" max="260" step="1" value="200" required></div>
+<div class="field mode-heat"><label for="mins">時間（分鐘）</label><input id="mins" type="number" min="1" max="180" step="0.5" value="25" required></div>
+<div class="field mode-micro"><label for="mm">分鐘</label><input id="mm" type="number" min="0" max="120" step="1" value="5" required></div>
+<div class="field mode-micro"><label for="ss">秒</label><input id="ss" type="number" min="0" max="59" step="1" value="0" required></div>
+<div class="field full mode-heat"><label for="food">食材類型</label><select id="food"><option value="frozen">急凍炸物／小食</option><option value="meat">肉類（包括急凍生肉）</option><option value="veg">蔬菜</option><option value="cake">烘焙／蛋糕</option><option value="other">其他／翻熱</option></select></div>
+<div class="field full mode-heat"><label for="packagePre">包裝預熱指示</label><select id="packagePre"><option value="unknown">未有標示／不清楚</option><option value="yes">需要預熱</option><option value="no">毋須預熱</option></select></div>
+</div>
+<p class="help mode-air">如包裝有指定功率及容量，請填寫；只有功率就留空容量。</p>
+<p class="help mode-heat">若包裝標示時間範圍，可先輸入較短一端作檢查起點，並保留原文於食品紀錄。</p>
+<button class="primary wide" type="submit">計算建議設定</button>
+</form>
+<div id="result" class="result" aria-live="polite" hidden></div>
+<div id="savePanel" hidden>
+<hr><h3 id="recordTitle">儲存至我的食品庫</h3>
+<form id="recordForm">
+<div class="fields">
+<div class="field full"><label for="name">食品名稱</label><input id="name" required maxlength="140" placeholder="例如：Morrisons Chicken Goujons"></div>
+<div class="field"><label for="brand">品牌（選填）</label><input id="brand" maxlength="100"></div>
+<div class="field"><label for="keywords">關鍵字（選填）</label><input id="keywords" maxlength="200" placeholder="雞肉、急凍"></div>
+<div class="field full"><label for="packageText">包裝原文／其他指示（選填）</label><textarea id="packageText" maxlength="2000" placeholder="例如：from frozen、靜置 2 分鐘、份量"></textarea></div>
+<div class="field full"><label class="check"><input id="hasActual" type="checkbox"> 記錄實際試煮設定（可稍後補填）</label></div>
+<div class="field actual actual-heat" hidden><label for="actualT">實測溫度（°C）</label><input id="actualT" type="number" min="60" max="250" step="1" required disabled></div>
+<div class="field actual actual-heat" hidden><label for="actualM">實測時間（分鐘）</label><input id="actualM" type="number" min="0.5" max="180" step="0.5" required disabled></div>
+<div class="field actual actual-micro" hidden><label for="actualMM">實測分鐘</label><input id="actualMM" type="number" min="0" max="300" step="1" required disabled></div>
+<div class="field actual actual-micro" hidden><label for="actualSS">實測秒</label><input id="actualSS" type="number" min="0" max="59" step="1" required disabled></div>
+<div class="field full"><label for="notes">個人備註（選填）</label><textarea id="notes" maxlength="2000" placeholder="份量、是否預熱、食物是否熟透、口感等"></textarea></div>
+</div>
+<p id="actualContext" class="help" hidden></p>
+<div class="action"><button class="primary" type="submit" id="saveFood">儲存食品</button><button type="button" id="cancelEdit" hidden>取消編輯</button></div>
+</form>
+</div>
+</section>
+<section id="library" class="card" hidden>
+<h2>我的食品庫</h2><div class="field"><label for="search">搜尋食品</label><input type="search" id="search" placeholder="名稱、品牌、關鍵字、備註"></div>
+<div class="action"><button class="primary" id="addFood">新增食品</button><button id="backupGo" data-go="settings">備份／還原</button></div>
+<div id="foodList" style="margin-top:15px"></div>
+</section>
+<footer><p>換算係估算，唔係食物安全保證。以食品包裝及電器說明書為優先；如包裝禁止某種烹煮方式，請勿轉用。生肉、急凍生食及翻熱食品必須確認中心煮熟或熱透。<a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener noreferrer">英國 FSA 食物安全指引</a>。</p><p>V1.0 · 無廣告 · 無登入 · 無付費 API</p></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const DEFAULT={aw:1650,lit:7.2,maxT:200,mw:700,preMode:'fixed',preT:200,preM:3};
+const KEY='kitchen-convert-state-v1', OLD='kitchen-convert-v1';
+const LABEL={oven:'焗爐 → 氣炸鍋',air:'氣炸鍋 → 氣炸鍋',micro:'微波爐換算'};
+const FOOD={frozen:'急凍炸物／小食',meat:'肉類',veg:'蔬菜',cake:'烘焙／蛋糕',other:'其他／翻熱'};
+const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const int=(v,min,max)=>num(v,min,max)&&Number.isInteger(v);
+const str=(v,n)=>typeof v==='string'&&v.length<=n;
+const one=(v,vals)=>vals.includes(v);
+const clone=v=>JSON.parse(JSON.stringify(v));
+function validSettings(s){return s&&int(s.aw,500,4000)&&num(s.lit,.5,40)&&int(s.maxT,100,250)&&int(s.mw,100,2500)&&one(s.preMode,['fixed','manual','none'])&&int(s.preT,80,250)&&int(s.preM,1,15)&&(s.preMode!=='fixed'||s.preT<=s.maxT);}
+function validInput(x){if(!x||!one(x.mode,['oven','air','micro']))return false;if(x.mode==='micro')return int(x.ref,100,2500)&&int(x.seconds,1,7259);return int(x.temp,80,260)&&num(x.minutes,1,180)&&Number.isInteger(x.minutes*2)&&one(x.food,Object.keys(FOOD))&&one(x.pre,['unknown','yes','no'])&&(x.mode==='oven'?one(x.kind,['normal','fan']):int(x.ref,500,4000)&&(x.lit===null||num(x.lit,.5,40)));}
+function validActual(a,mode){return a===null||a&&validSettings(a.settings)&&(mode==='micro'?int(a.seconds,1,18059):int(a.temp,60,a.settings.maxT)&&num(a.minutes,.5,180)&&Number.isInteger(a.minutes*2));}
+function validRecord(r){return r&&str(r.id,100)&&r.id.length>0&&str(r.name,140)&&r.name.trim().length>0&&str(r.brand,100)&&str(r.keywords,200)&&str(r.packageText,2000)&&str(r.notes,2000)&&validInput(r.input)&&validActual(r.actual,r.input.mode)&&int(r.updated,0,8640000000000000);}
+function validState(s){return s&&s.version===1&&typeof s.configured==='boolean'&&validSettings(s.settings)&&Array.isArray(s.foods)&&s.foods.length<=2000&&s.foods.every(validRecord)&&new Set(s.foods.map(r=>r.id)).size===s.foods.length;}
+let state={version:1,configured:false,settings:{...DEFAULT},foods:[]}, storageProblem='';
+try{let raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(!validState(s))throw Error('invalid saved data');state=s;}else{const old=JSON.parse(localStorage.getItem(OLD)||'null');if(old){const s={...DEFAULT,aw:old.aw,lit:old.lit,mw:old.mw,maxT:old.maxT};s.preT=Math.min(s.preT,s.maxT);if(validSettings(s))state.settings=s;}}}catch(e){storageProblem='未能讀取已儲存資料。現有資料未被清除；請先備份可用紀錄。';}
+let mode='oven',page='convert',editing=null,lastResult=null,loadedActual=null,actualSettings=null,dirty=false;
+function status(msg,error=false){const d=$('globalStatus');d.hidden=!msg;d.textContent=msg;d.classList.toggle('error',error);}
+function commit(next){if(!validState(next)){status('資料格式不正確，未有儲存。',true);return false;}try{localStorage.setItem(KEY,JSON.stringify(next));}catch(e){status('未能永久儲存（可能空間不足或瀏覽器限制）。原有資料未被取代。',true);return false;}state=next;updateCount();return true;}
+function updateCount(){$('count').textContent=state.foods.length?'('+state.foods.length+')':'';}
+function setFields(s){for(const k of Object.keys(DEFAULT))$(k).value=s[k];togglePre();}
+function togglePre(){const fixed=$('preMode').value==='fixed';for(const k of ['preT','preM']){$(k).disabled=!fixed;$(k).closest('.field').hidden=!fixed;}}
+function show(p){if(!state.configured&&p!=='settings'){status('請先確認並儲存電器規格。');p='settings';}page=p;for(const id of ['settings','convert','library'])$(id).hidden=id!==p;all('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);if(b.dataset.page===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if(p==='settings'){setFields(state.settings);$('onboardMessage').hidden=state.configured;$('settingsTitle').textContent=state.configured?'我的電器設定':'先設定你嘅電器';$('settings').classList.toggle('onboard',!state.configured);}if(p==='library')renderFoods();if(p==='convert')equipment();}
+function equipment(){const s=state.settings;$('currentEquipment').textContent=mode==='micro'?'我的微波爐 · '+s.mw+'W':'我的氣炸鍋 · '+s.aw+'W / '+s.lit+'L';}
+function toggleGroup(selector,visible){all(selector).forEach(d=>{d.hidden=!visible;d.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=!visible);});}
+function modeUI(m){mode=m;all('[data-mode]').forEach(b=>{const selected=b.dataset.mode===m;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});toggleGroup('.mode-oven',m==='oven');toggleGroup('.mode-air',m==='air');toggleGroup('.mode-micro',m==='micro');toggleGroup('.mode-heat',m!=='micro');customUI();equipment();actualUI();}
+function customUI(){const on=mode==='micro'&&$('refMicro').value==='custom';$('customWrap').hidden=!on;$('customMicro').disabled=!on;}
+function clearResult(){lastResult=null;$('result').hidden=true;$('savePanel').hidden=true;}
+function clearRecord(){editing=null;loadedActual=null;actualSettings=null;dirty=false;$('recordForm').reset();$('recordTitle').textContent='儲存至我的食品庫';$('saveFood').textContent='儲存食品';$('cancelEdit').hidden=true;actualUI();}
+function abandon(){return !dirty&&!editing||confirm('放棄未儲存嘅食品編輯？');}
+function newConversion(m=mode){clearRecord();clearResult();$('convertForm').reset();modeUI(m);if(m==='air'){$('temp').value=180;$('mins').value=20;}}
+function inputValues(){if(mode==='micro')return{mode,ref:+($('refMicro').value==='custom'?$('customMicro').value:$('refMicro').value),seconds:+$('mm').value*60 + +$('ss').value};let x={mode,temp:+$('temp').value,minutes:+$('mins').value,food:$('food').value,pre:$('packagePre').value};return mode==='oven'?{...x,kind:$('kind').value}:{...x,ref:+$('refAir').value,lit:$('refLit').value===''?null:+$('refLit').value};}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=s=>Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';
+function calc(x,s){
+ if(!validInput(x)||!validSettings(s))throw Error('invalid input');
+ if(x.mode==='micro'){const seconds=Math.max(1,Math.round(x.seconds*x.ref/s.mw));return{mode:x.mode,seconds,tips:[seconds>=120?'如包裝及食物容許，約 '+fmt(Math.round(seconds/2))+' 暫停攪拌／翻面。':'完成後攪拌（如適合）並檢查熱度。','如適合食物，可使用微波爐專用透氣防濺蓋；不可密封。','遵守包裝嘅攪拌、靜置及份量指示；靜置時間不計入換算。','瓦數比例只係估算；分段加熱並確認整份食物熱透，尤其中心。'],factor:x.ref/s.mw};}
+ let raw=x.temp,factor=1;
+ if(x.mode==='oven'){const rules={frozen:[20,.76],meat:[20,.84],veg:[20,.72],cake:[40,.92],other:[20,.85]};const [drop,ratio]=rules[x.food];raw=x.temp-drop+(x.kind==='fan'?10:0);factor=ratio*clamp(Math.pow(1650/s.aw,.18)*Math.pow(s.lit/7.2,.12),.85,1.15);}
+ else factor=clamp(Math.pow(x.ref/s.aw,.30)*(x.lit===null?1:Math.pow(s.lit/x.lit,.15)),.85,1.15);
+ const temp=clamp(raw,60,s.maxT), minutes=Math.max(1,Math.round(x.minutes*factor)),tips=[];
+ if(raw!==temp)tips.push('溫度受估算下限／電器上限限制。時間未能可靠補償溫差；宜選用包裝支援嘅其他烹煮方法。');
+ if(x.pre==='no')tips.push('包裝指示毋須預熱，直接按指示開始。');
+ else if(s.preMode==='none')tips.push(x.pre==='yes'?'包裝要求預熱，但個人設定為不預熱：請按包裝及電器說明書處理，勿直接假定時間適用。':'按包裝及說明書判斷是否需要預熱。');
+ else if(s.preMode==='manual')tips.push((x.pre==='yes'?'按包裝要求':'如食譜需要')+'，可手動預熱至 '+temp+'°C；預熱時間不計入烹調時間。');
+ else if(s.preT===temp||(x.food!=='cake'&&temp>=180&&s.preT>=temp&&s.preT-temp<=20))tips.push((x.pre==='yes'?'包裝要求預熱；':'可按包裝需要')+'使用你嘅固定預熱 '+s.preT+'°C / '+s.preM+'分鐘，烹調時調回建議溫度。');
+ else tips.push('固定預熱 '+s.preT+'°C 與目標溫度不符；唔建議直接使用。如包裝要求預熱，按說明書選擇合適方法。');
+ if(x.food==='cake')tips.push('毋須翻面。使用合適模具，避免接近發熱線；頂部上色太快可降溫。烘焙紙須由食物壓住，禁止空鍋放入。唔建議自行蓋錫紙。');
+ else if(minutes>=3)tips.push('單層擺放，勿塞滿氣炸籃；約第 '+Math.round(minutes/2)+' 分鐘'+(x.food==='meat'?'翻面':'搖晃／翻面')+'（以食物及包裝指示為準）。');
+ else tips.push('時間較短，完成後即檢查，無需強行中途翻面。');
+ if(x.food==='cake')tips.push('留意上色，接近建議時間尾段先檢查，避免太早開籃令蛋糕塌陷。');
+ else tips.push('約第 '+Math.max(1,Math.floor(minutes*.8))+' 分鐘開始檢查；未熟或未熱透就繼續烹調。');
+ if(x.food==='meat'||x.food==='frozen'||x.food==='other')tips.push('如含生肉，使用乾淨食物溫度計確認最厚位置達75°C並維持30秒（或等效安全組合）；勿單靠顏色或時間。');
+ if(x.mode==='air'&&x.lit===null)tips.push('參考容量未知，今次只按功率作有限微調。');
+ return{mode:x.mode,temp,minutes,tips,factor};
+}
+function el(tag,text,cls){const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(cls)a.className=cls;return a;}
+function metric(label,value){const d=el('div',undefined,'metric');d.append(el('small',label),el('div',value,'number'));return d;}
+function renderResult(x,r){const box=$('result');box.replaceChildren();box.hidden=false;box.append(el('small','建議起點 · 非實測'));const vals=el('div',undefined,'values');if(r.mode!=='micro')vals.append(metric('建議溫度',r.temp+'°C'));vals.append(metric('建議時間',r.mode==='micro'?fmt(r.seconds):r.minutes+' 分鐘'));box.append(vals,el('p',r.mode==='micro'?x.ref+'W → '+state.settings.mw+'W · 全功率估算':state.settings.aw+'W / '+state.settings.lit+'L · '+(x.mode==='air'?'原溫度優先，時間有限修正':'按食材及電器規格估算'),'muted'));const ul=el('ul');r.tips.forEach(t=>ul.append(el('li',t)));box.append(ul);}
+function calculate(){if(!$('convertForm').reportValidity())return false;const x=inputValues();if(!validInput(x)){status('請輸入有效烹飪指示，時間必須大於零。',true);clearResult();return false;}if(!state.configured){show('settings');return false;}lastResult={input:x,result:calc(x,state.settings)};renderResult(x,lastResult.result);$('savePanel').hidden=false;status('');return true;}
+function actualUI(){const on=$('hasActual').checked;toggleGroup('.actual-heat',on&&mode!=='micro');toggleGroup('.actual-micro',on&&mode==='micro');$('actualContext').hidden=!on;if(on){const s=actualSettings||state.settings;$('actualContext').textContent='實測紀錄所屬設備：'+(mode==='micro'?s.mw+'W':s.aw+'W / '+s.lit+'L')+(!sameEquipment(s,state.settings,mode)?'（與目前設定不同；取消勾選再勾選可改為目前設備）':'');}}
+function sameEquipment(a,b,m){return m==='micro'?a.mw===b.mw:['aw','lit','maxT','preMode','preT','preM'].every(k=>a[k]===b[k]);}
+function sourceDesc(x){if(x.mode==='micro')return x.ref+'W / '+fmt(x.seconds);return (x.mode==='oven'?(x.kind==='fan'?'風扇焗爐':'傳統焗爐'):x.ref+'W'+(x.lit===null?' / 容量未知':' / '+x.lit+'L'))+' · '+x.temp+'°C / '+x.minutes+'分鐘';}
+function actualDesc(a,m){return m==='micro'?fmt(a.seconds):a.temp+'°C / '+a.minutes+'分鐘';}
+function loadRecord(r){clearRecord();clearResult();modeUI(r.input.mode);const x=r.input;if(mode==='micro'){const options=['800','850','900','1000'];$('refMicro').value=options.includes(String(x.ref))?String(x.ref):'custom';$('customMicro').value=x.ref;customUI();$('mm').value=Math.floor(x.seconds/60);$('ss').value=x.seconds%60;}else{$('temp').value=x.temp;$('mins').value=x.minutes;$('food').value=x.food;$('packagePre').value=x.pre;if(mode==='oven')$('kind').value=x.kind;else{$('refAir').value=x.ref;$('refLit').value=x.lit??'';}}for(const k of ['name','brand','keywords','packageText','notes'])$(k).value=r[k];editing=r.id;loadedActual=clone(r.actual);actualSettings=r.actual?clone(r.actual.settings):null;$('hasActual').checked=!!r.actual;if(r.actual){if(mode==='micro'){$('actualMM').value=Math.floor(r.actual.seconds/60);$('actualSS').value=r.actual.seconds%60;}else{$('actualT').value=r.actual.temp;$('actualM').value=r.actual.minutes;}}actualUI();$('recordTitle').textContent='編輯食品紀錄';$('saveFood').textContent='更新食品';$('cancelEdit').hidden=false;show('convert');calculate();if(r.actual){const same=sameEquipment(r.actual.settings,state.settings,mode);$('result').append(el('p','上次實測：'+actualDesc(r.actual,mode)+(same?'（同一電器設定）':'（不同電器設定，只供參考）'),'notice'));}window.scrollTo(0,0);}
+function renderFoods(){const q=$('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean),list=$('foodList');list.replaceChildren();const records=state.foods.filter(r=>q.every(w=>[r.name,r.brand,r.keywords,r.notes,r.packageText,sourceDesc(r.input)].join(' ').toLowerCase().includes(w))).sort((a,b)=>b.updated-a.updated);if(!records.length){list.append(el('p',state.foods.length?'找不到符合關鍵字嘅食品。':'未有食品紀錄。先去換算，再儲存食品。','empty'));return;}for(const r of records){const box=el('article',undefined,'list-item'),row=el('div');row.append(el('h3',r.name),el('span',LABEL[r.input.mode],'tag'));box.append(row);if(r.brand||r.keywords)box.append(el('p',[r.brand,r.keywords].filter(Boolean).join(' · '),'muted'));box.append(el('p','包裝：'+sourceDesc(r.input),'muted'));const v=calc(r.input,state.settings);box.append(el('p','目前設備建議：'+(v.mode==='micro'?fmt(v.seconds):v.temp+'°C / '+v.minutes+'分鐘')));if(r.actual)box.append(el('p','實測：'+actualDesc(r.actual,r.input.mode)+(sameEquipment(r.actual.settings,state.settings,r.input.mode)?'（同一設定）':'（舊／不同設定）'),'muted'));const actions=el('div',undefined,'action');const open=el('button','查看／編輯');open.type='button';open.onclick=()=>{if(abandon())loadRecord(r);};const remove=el('button','刪除','danger');remove.type='button';remove.onclick=()=>{if(confirm('刪除「'+r.name+'」？')){const next={...state,foods:state.foods.filter(a=>a.id!==r.id)};if(commit(next)){if(editing===r.id)newConversion();renderFoods();status('已刪除食品。');}}};actions.append(open,remove);box.append(actions);list.append(box);}}
+all('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page||b.dataset.go)));
+all('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mode===mode)return;if(abandon())newConversion(b.dataset.mode);}));
+$('preMode').onchange=togglePre;$('resetSettings').onclick=()=>{setFields(DEFAULT);status('已填入初始例子，撳儲存先會生效。');};
+$('settingsForm').onsubmit=e=>{e.preventDefault();const s={};for(const k of Object.keys(DEFAULT)){s[k]=k==='preMode'?$(k).value:(($(k).disabled)?state.settings[k]:+$(k).value);}if(!validSettings(s)){status('請核對電器設定；固定預熱溫度不可高於最高溫度。',true);return;}if(commit({...state,configured:true,settings:s})){show('convert');if(lastResult)calculate();actualUI();status('個人電器預設已儲存。');}};
+$('convertForm').onsubmit=e=>{e.preventDefault();calculate();};
+$('convertForm').oninput=()=>{clearResult();if(editing)dirty=true;};
+$('refMicro').onchange=()=>{customUI();clearResult();};
+$('recordForm').oninput=()=>{dirty=true;};
+$('hasActual').onchange=()=>{if(!$('hasActual').checked){loadedActual=null;actualSettings=null;}else actualSettings=clone(state.settings);actualUI();};
+$('recordForm').onsubmit=e=>{e.preventDefault();if(!lastResult||JSON.stringify(lastResult.input)!==JSON.stringify(inputValues())){status('請先重新換算。',true);return;}let a=null;if($('hasActual').checked){const s=clone(actualSettings||state.settings);a=mode==='micro'?{settings:s,seconds:+$('actualMM').value*60 + +$('actualSS').value}:{settings:s,temp:+$('actualT').value,minutes:+$('actualM').value};if(!validActual(a,mode)){status('請核對實測時間及溫度。',true);return;}}const r={id:editing||(globalThis.crypto?.randomUUID?.()??(Date.now()+'-'+Math.random().toString(36).slice(2))),input:clone(lastResult.input),actual:a,updated:Date.now()};for(const k of ['name','brand','keywords','packageText','notes'])r[k]=$(k).value.trim();if(!validRecord(r)){status('請填寫有效食品名稱及紀錄。',true);return;}const next={...state,foods:[r,...state.foods.filter(f=>f.id!==r.id)]};if(commit(next)){clearRecord();clearResult();$('search').value='';show('library');status('食品紀錄已儲存。');}};
+$('cancelEdit').onclick=()=>{if(abandon()){newConversion();show('library');}};$('addFood').onclick=()=>{if(abandon()){newConversion();show('convert');}};$('search').oninput=renderFoods;
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Kitchen Convert',...state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='kitchen-convert-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status('已準備備份檔案。');};
+$('import').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>15*1024*1024)throw Error();const v=JSON.parse(await f.text());if(v.app!=='Kitchen Convert'||!validState(v))throw Error();if(!confirm('還原備份？現有 '+state.foods.length+' 筆食品及電器設定會被取代，備份內有 '+v.foods.length+' 筆食品。'))return;if(commit({version:1,configured:v.configured,settings:v.settings,foods:v.foods})){newConversion();show(v.configured?'library':'settings');status('備份還原成功。');}}catch(err){status('不能還原：檔案格式、內容或大小不正確，現有資料沒有改動。',true);}};
+updateCount();modeUI('oven');show(state.configured?'convert':'settings');if(storageProblem)status(storageProblem,true);
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
