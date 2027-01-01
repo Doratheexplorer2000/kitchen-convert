@@ -42,6 +42,7 @@
 <p class="muted">電器設定及食品紀錄只留喺目前瀏覽器，唔會自動同步。請定期備份。</p>
 <div class="action"><button id="export" type="button">匯出備份（JSON）</button><button id="import" type="button">還原備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
 <p class="help">還原會取代目前設定及食品庫；程式會先驗證，再要求確認。</p>
+<div class="action"><button id="refreshApp" type="button">重新載入最新版本</button></div><p class="help">更新頁面只會重新載入程式，已儲存嘅設定及食品紀錄唔會被刪除。</p>
 <p><strong>加入手機主畫面</strong></p><p class="muted">iPhone：Safari 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式／加入主畫面。首次成功載入及完成快取後可離線使用。</p>
 </section>
 <section id="convert" class="card">
@@ -93,7 +94,7 @@
 <div class="action"><button class="primary" id="addFood">新增食品</button><button id="backupGo" data-go="settings">備份／還原</button></div>
 <div id="foodList" style="margin-top:15px"></div>
 </section>
-<footer><p>換算係估算，唔係食物安全保證。以食品包裝及電器說明書為優先；如包裝禁止某種烹煮方式，請勿轉用。生肉、急凍生食及翻熱食品必須確認中心煮熟或熱透。<a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener noreferrer">英國 FSA 食物安全指引</a>。</p><p>V1.0 · 無廣告 · 無登入 · 無付費 API</p></footer>
+<footer><p>換算係估算，唔係食物安全保證。以食品包裝及電器說明書為優先；如包裝禁止某種烹煮方式，請勿轉用。生肉、急凍生食及翻熱食品必須確認中心煮熟或熱透。<a href="https://www.food.gov.uk/safety-hygiene/cooking-your-food" target="_blank" rel="noopener noreferrer">英國 FSA 食物安全指引</a>。</p><p>V1.0.2 · 無廣告 · 無登入 · 無付費 API</p></footer>
 </main>
 <script>
 'use strict';
@@ -179,7 +180,15 @@ $('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Kitchen Conve
 $('import').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>15*1024*1024)throw Error();const v=JSON.parse(await f.text());if(v.app!=='Kitchen Convert'||!validState(v))throw Error();if(!confirm('還原備份？現有 '+state.foods.length+' 筆食品及電器設定會被取代，備份內有 '+v.foods.length+' 筆食品。'))return;if(commit({version:1,configured:v.configured,settings:v.settings,foods:v.foods})){newConversion();show(v.configured?'library':'settings');status('備份還原成功。');}}catch(err){status('不能還原：檔案格式、內容或大小不正確，現有資料沒有改動。',true);}};
 updateCount();modeUI('oven');show(state.configured?'convert':'settings');if(storageProblem)status(storageProblem,true);
-if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('refreshApp').onclick=()=>{if(dirty&&!confirm('有未儲存食品編輯，仍然重新載入？'))return;const url=new URL(location.href);url.searchParams.set('v',Date.now().toString());location.replace(url.href);};
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
+ const hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  const check=()=>reg.update().catch(()=>{});
+  check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)status('有新版本已準備好；可到電器設定重新載入。');});
+ }).catch(()=>{});
+}
 </script>
 </body>
 </html>
